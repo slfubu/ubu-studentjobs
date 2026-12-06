@@ -32,7 +32,7 @@ function drawCardRows(){ const target=document.getElementById('cardRows'); if(!t
 function invalidateCardPreview(){ closeStudentCardZoom(); cardGeneration++; document.getElementById('cardPreview')?.classList.add('d-none'); document.getElementById('studentCardPrint')?.replaceChildren(); const b=document.getElementById('cardPrepare');if(b){b.disabled=false;b.textContent='สร้างตัวอย่างบัตร';} }
 function toggleStudentCard(id,checked){ invalidateCardPreview(); if(checked&&cardSelected.size>=20){Swal.fire('เลือกได้สูงสุด 20 คนต่อครั้ง');}else if(checked)cardSelected.add(id);else cardSelected.delete(id);drawCardRows(); }
 function selectCardRows(){ invalidateCardPreview(); for(const r of currentCardPageRows()){if(cardSelected.size>=20)break;cardSelected.add(r.applicationId);}drawCardRows(); }
-const STUDENT_CARD_EXPIRY = '2026-09-30';
+const STUDENT_CARD_EXPIRY = '2027-09-30';
 function studentCardToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function studentCardThaiDate(value){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');if(!m)return '';const months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];return `${Number(m[3])} ${months[Number(m[2])-1]} ${Number(m[1])+543}`;}
 function updateCardDateWarning(){const el=document.getElementById('cardDateWarning');if(!el)return;const issue=document.getElementById('cardIssueDate')?.value||'';el.textContent='กำหนดวันหมดอายุ 30 ก.ย. 2569 ตามที่ระบุ ซึ่งไม่ตรงกับปีงบประมาณ 2570'+(issue>STUDENT_CARD_EXPIRY?' และอยู่ก่อนวันที่ออกบัตร':'')+(studentCardToday()>STUDENT_CARD_EXPIRY?' (บัตรหมดอายุแล้ว)':'');}
